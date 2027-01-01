@@ -193,6 +193,13 @@ static void d_draw(void)
 			wx_strcpy(b, "Receive tone ", sizeof b);
 			wx_cat(b, t);
 			title = b;
+		} else if (id[s_sel] == DC_NOMEM) {
+			uint32_t fid = APP_MemoryId();
+			wx_strcpy(b, "Memory ID ", sizeof b);
+			for (int k = 0; k < 6; k++)
+				b[10 + k] = "0123456789ABCDEF"[(fid >> (20 - 4 * k)) & 15u];
+			b[16] = 0;
+			title = b;
 		}
 		gfx_rrect(3, 31, 122, 86, 12, C_CARD);
 		gfx_rrect(9, 36, 15, 15, 7, col);

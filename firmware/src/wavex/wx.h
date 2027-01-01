@@ -215,6 +215,7 @@ uint16_t APP_Step(uint8_t s);
 uint8_t APP_StepCount(void);
 uint16_t APP_StepAt(uint8_t i);
 bool APP_MemoryOk(void);
+uint32_t APP_MemoryId(void);
 void APP_SetLocked(bool on);
 bool APP_LightOn(void);              /* (0.2.0) the screen's light is on now */
 bool APP_PttRaw(uint8_t which);      /* the button now (0 = PTT-A on PA4, 1 = PTT-B on PA12), for the key test */

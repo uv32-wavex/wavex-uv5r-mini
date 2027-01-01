@@ -46,6 +46,7 @@ static const uint16_t STEPS[] = { 250, 500, 625, 1000, 1250, 2000, 2500, 5000, 1
 #define STEP_N (sizeof STEPS / sizeof STEPS[0])
 
 static bool     s_xf_ok, s_tx, s_ptt_block, s_light_on, s_wait_release, s_dirty;
+static uint32_t s_xf_id;
 static uint8_t  s_tx_side;
 static uint32_t s_tx_ms, s_save_ms, s_light_ms, s_off_ms;
 static uint8_t  s_key = KEY_INVALID;
@@ -1135,7 +1136,9 @@ void APP_Init(void)
 	CRASH_Init();
 	BK4819_Init();
 	EXTFLASH_Init();
-	s_xf_ok = EXTFLASH_ReadId() == EXTFLASH_ID;
+	s_xf_id = EXTFLASH_ReadId();
+	s_xf_ok = s_xf_id == EXTFLASH_ID;
+	s_xf_ok = EXTFLASH_IdOk(s_xf_id);
 	if (s_xf_ok) {
 		EXTFLASH_Read(CALIB_ADDR, gScratch, CALIB_LEN);   /* read only: the calibration is never written */
 		CALIB_Set(gScratch);
@@ -1247,4 +1250,5 @@ uint16_t APP_Step(uint8_t s) { return STEPS[gSide[s].step < STEP_N ? gSide[s].st
 uint8_t  APP_StepCount(void) { return STEP_N; }
 uint16_t APP_StepAt(uint8_t i) { return STEPS[i < STEP_N ? i : 4]; }
 bool     APP_MemoryOk(void) { return s_xf_ok; }
+uint32_t APP_MemoryId(void) { return s_xf_id; }
 void     APP_SetLocked(bool on) { gLocked = on; gOwn.key_lock = on; APP_SaveSoon(); }

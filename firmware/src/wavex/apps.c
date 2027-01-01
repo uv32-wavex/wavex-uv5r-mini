@@ -1276,7 +1276,18 @@ static void ab_value(uint8_t i, char *b)
 			wx_strcpy(b, "?", 4);
 		break;
 	case AB_CAL:   wx_strcpy(b, CALIB_Present() ? "Yes" : "None", 14); break;
-	case AB_MEM:   wx_strcpy(b, APP_MemoryOk() ? "OK" : "Fail", 14); break;
+	case AB_MEM: {   /* on failure, show the 6-hex-digit JEDEC ID read at boot */
+		if (APP_MemoryOk()) {
+			wx_strcpy(b, "OK", 14);
+		} else {
+			uint32_t fid = APP_MemoryId();
+			wx_strcpy(b, "Fail ", 14);
+			for (int k = 0; k < 6; k++)
+				b[5 + k] = "0123456789ABCDEF"[(fid >> (20 - 4 * k)) & 15u];
+			b[11] = 0;
+		}
+		break;
+	}
 	default:       b[0] = 0; break;
 	}
 }
