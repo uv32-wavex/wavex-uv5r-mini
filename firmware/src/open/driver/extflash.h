@@ -1,4 +1,4 @@
-/* Open-UV5R-Mini: the external SPI flash (Giantec GT25Q16A, 2 MB, ID C46015).
+/* Open-UV5R-Mini: the external SPI flash (2 MB / 16 Mbit SPI NOR: GT25Q16A C46015, BH25D16A/BY25Q16 684015).
  *
  * It holds the channels (0x0000), settings (0x9000), the radio's own calibration (0xF000) and the fonts and pictures
  * (RE-NOTES, "External SPI flash"). The calibration exists nowhere else. The erase and program commands are compiled
@@ -14,9 +14,29 @@
 #ifndef DRIVER_EXTFLASH_H
 #define DRIVER_EXTFLASH_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
-#define EXTFLASH_ID 0xC46015u
+#define EXTFLASH_ID         0xC46015u  /* Giantec GT25Q16A (2 MB, 16 Mbit) */
+#define EXTFLASH_ID_BY25Q16 0x684015u  /* Boya/BoHong/HuaHong B.25D16A / BH25D16A / BY25Q16BS / BY25Q16ES (2 MB, 16 Mbit) */
+
+/* Exact allowlist of 2 MB (capacity byte 0x15), 2.7-3.6 V, 4 KB-sector, 256 B-page parts verified for
+ * 0x03/0x06/0x05/0x20/0x02. Never mask to a manufacturer byte alone: a 1 MB (0x14) part would wrap writes
+ * at 0x100000-0x1FFFFF onto 0x000000-0x0FFFFF and overwrite the factory calibration at 0xF000-0xF27F. */
+#ifdef CORE_BUILD
+#define EXTFLASH_IdOk(id) ((id) == EXTFLASH_ID)
+#else
+static inline bool EXTFLASH_IdOk(uint32_t id)
+{
+	switch (id) {
+	case EXTFLASH_ID:
+	case EXTFLASH_ID_BY25Q16:
+		return true;
+	default:
+		return false;
+	}
+}
+#endif
 
 void     EXTFLASH_Init(void);
 uint32_t EXTFLASH_ReadId(void);

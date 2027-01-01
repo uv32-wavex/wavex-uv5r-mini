@@ -1135,7 +1135,7 @@ void APP_Init(void)
 	CRASH_Init();
 	BK4819_Init();
 	EXTFLASH_Init();
-	s_xf_ok = EXTFLASH_ReadId() == EXTFLASH_ID;
+	s_xf_ok = EXTFLASH_IdOk(EXTFLASH_ReadId());
 	if (s_xf_ok) {
 		EXTFLASH_Read(CALIB_ADDR, gScratch, CALIB_LEN);   /* read only: the calibration is never written */
 		CALIB_Set(gScratch);

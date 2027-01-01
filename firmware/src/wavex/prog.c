@@ -73,7 +73,7 @@ static void hello_track(uint8_t c)
 		s_traffic_ms = SYSTEM_Ms();
 }
 
-static bool xf_ok(void) { return EXTFLASH_ReadId() == EXTFLASH_ID; }
+static bool xf_ok(void) { return EXTFLASH_IdOk(EXTFLASH_ReadId()); }
 
 /* If the UART's pin routing broke the external flash (it shares PB0/PB1 with it and the screen), leave the routing's
  * bits as they were one at a time until the flash reads right again (Open UV-5R Mini's pin-clash check). */

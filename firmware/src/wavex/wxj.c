@@ -226,7 +226,7 @@ int XJ_Recover(void)
 	int slot;
 
 	s_pending = false;
-	if (EXTFLASH_ReadId() != EXTFLASH_ID)
+	if (!EXTFLASH_IdOk(EXTFLASH_ReadId()))
 		return XJ_NOCHIP;
 	if (XJ_Owner() != XJO_OURS)
 		return XJ_OK;
@@ -257,7 +257,7 @@ int XJ_Recover(void)
 /* ------------------------------------------------------------------------------------------- writing */
 int XJ_Take(void)
 {
-	if (EXTFLASH_ReadId() != EXTFLASH_ID)
+	if (!EXTFLASH_IdOk(EXTFLASH_ReadId()))
 		return XJ_NOCHIP;
 	if (battery_low())
 		return XJ_BATTERY;
@@ -277,7 +277,7 @@ int XJ_Write(uint32_t target, const uint8_t *img)
 
 	if (!target_ok(target))
 		return XJ_TARGET;
-	if (EXTFLASH_ReadId() != EXTFLASH_ID)
+	if (!EXTFLASH_IdOk(EXTFLASH_ReadId()))
 		return XJ_NOCHIP;
 	if (battery_low())
 		return XJ_BATTERY;

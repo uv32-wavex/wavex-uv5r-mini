@@ -212,7 +212,7 @@ void ZN_Check(void)
 	s_sets = false;
 	s_kind1 = 0;
 	s_sc_zone = 0;
-	if (EXTFLASH_ReadId() != EXTFLASH_ID) {
+	if (!EXTFLASH_IdOk(EXTFLASH_ReadId())) {
 		s_state = ZS_NOCHIP;
 		return;
 	}
