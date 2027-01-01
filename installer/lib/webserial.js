@@ -10,6 +10,7 @@ export const CABLE_FILTERS = [
   { usbVendorId: 0x067B },                       // Prolific PL2303
   { usbVendorId: 0x10C4 },                       // Silicon Labs CP210x
   { usbVendorId: 0x0403 },                       // FTDI
+  { usbVendorId: 0x1209, usbProductId: 0x7388 }, // NA6D AIOC (All-In-One-Cable)
 ];
 
 const RECOVERABLE = new Set(['BreakError', 'FramingError', 'ParityError', 'BufferOverrunError']);
